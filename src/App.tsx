@@ -128,7 +128,7 @@ if (typeof document !== "undefined") {
 }
 
 // 로고 컴포넌트
-const LogoPlaceholder = ({ position }) => (
+const LogoPlaceholder = ({ position }: { position: string }) => (
   <img
     className={
       position === "left" ? "responsive-logo-left" : "responsive-logo-right"
@@ -148,7 +148,7 @@ const LogoPlaceholder = ({ position }) => (
 );
 
 // 3D 버블 말풍선 컴포넌트
-const SpeechBubble = ({ text }) => (
+const SpeechBubble = ({ text }: { text: string }) => (
   <motion.div
     initial={{ scale: 0, opacity: 0 }}
     animate={{ scale: 1, opacity: 1 }}
@@ -192,11 +192,11 @@ const SpeechBubble = ({ text }) => (
 
 export default function HHIEngineTest() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [answers, setAnswers] = useState({});
+  const [answers, setAnswers] = useState<Record<string, any>>({});
   const [showResult, setShowResult] = useState(false);
   const [started, setStarted] = useState(false);
 
-  const handleAnswer = (scores) => {
+  const handleAnswer = (scores: any) => {
     // restart 타입이면 바로 결과 화면으로
     if (scores.restart === 100.0) {
       const newAnswers = { restart: { total: 100.0 } };
@@ -205,7 +205,7 @@ export default function HHIEngineTest() {
       return;
     }
 
-    const newAnswers = { ...answers };
+    const newAnswers: Record<string, any> = {};
 
     Object.entries(scores).forEach(([type, score]) => {
       if (!newAnswers[type]) {
@@ -231,7 +231,7 @@ export default function HHIEngineTest() {
     // total 점수만으로 정렬 (높은 순)
     types.sort((a, b) => answers[b].total - answers[a].total);
 
-    return testData.results[types[0]];
+    return testData.results[types[0] as keyof typeof testData.results];
   };
 
   const resetTest = () => {
@@ -510,7 +510,7 @@ export default function HHIEngineTest() {
               >
                 🎯 직무의 특징
               </h3>
-              {result.traits.map((trait, index) => (
+              {result.traits.map((trait: string, index: number) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, x: -20 }}
@@ -543,7 +543,7 @@ export default function HHIEngineTest() {
                 >
                   💼 하는 일
                 </h3>
-                {result.careers.map((career, index) => (
+                {result.careers.map((career: string, index: number) => (
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, x: -20 }}
